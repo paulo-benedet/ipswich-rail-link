@@ -1,0 +1,13 @@
+{% extends "rail/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="container tickets narrow">
+    <h1>{{ title }}</h1>
+    <form class="stacked-form" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="button" type="submit">Create account</button>
+    </form>
+</section>
+{% endblock %}

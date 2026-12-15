@@ -1,0 +1,28 @@
+{% extends "rail/base.html" %}
+{% block title %}My bookings{% endblock %}
+{% block content %}
+<section class="container tickets">
+    <h1>My bookings</h1>
+    <form class="stacked-form narrow" method="get">
+        <p>
+            <label for="booking-search">Passenger name or booking reference</label>
+            <input type="search" id="booking-search" name="q" value="{{ query }}">
+        </p>
+        <button class="button" type="submit">Search bookings</button>
+        {% if query %}<a href="{% url 'bookings' %}">Clear search</a>{% endif %}
+    </form>
+
+    {% for booking in reservations %}
+        <article class="journey journey-row">
+            <div>
+                <h2>{{ booking.departure.origin }} to {{ booking.departure.destination }}</h2>
+                <p>{{ booking.departure.leaves_at|date:"D j M Y, H:i" }} · {{ booking.passenger }}</p>
+                <p>{% if booking.cancelled_at %}Cancelled{% else %}Confirmed{% endif %}</p>
+            </div>
+            <a href="{% url 'detail' booking.reference %}">View booking<span class="visually-hidden"> for {{ booking.passenger }} on {{ booking.departure.leaves_at|date:"D j M Y, H:i" }}</span></a>
+        </article>
+    {% empty %}
+        <p class="message">{% if query %}No bookings match your search.{% else %}You have no bookings yet.{% endif %}</p>
+    {% endfor %}
+</section>
+{% endblock %}

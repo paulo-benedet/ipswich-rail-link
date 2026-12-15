@@ -1,0 +1,20 @@
+{% extends "rail/base.html" %}
+{% block title %}Book a train{% endblock %}
+{% block content %}
+<section class="container tickets narrow">
+    <h1>Book a train</h1>
+    <div class="journey">
+        <h2>{{ departure.origin }} to {{ departure.destination }}</h2>
+        {% include "rail/timetable.html" %}
+        <p>Sample fare £{{ departure.fare }} · One passenger</p>
+    </div>
+
+    <form class="stacked-form" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="token" value="{{ token }}">
+        {{ form.as_p }}
+        <button class="button" type="submit">Confirm booking</button>
+    </form>
+    <p class="demo-note">No payment is taken for this demonstration.</p>
+</section>
+{% endblock %}

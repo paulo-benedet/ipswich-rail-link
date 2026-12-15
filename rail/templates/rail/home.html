@@ -1,0 +1,49 @@
+{% extends "rail/base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <h1>Find your next train</h1>
+        <p>Search one-way services between Ipswich and nearby stations.</p>
+        {% if form.errors %}
+            <p class="message" role="alert">Check the highlighted search fields.</p>
+        {% endif %}
+        <form class="search-form" action="{% url 'home' %}#results" method="get">
+            {% for field in form %}
+                <div class="field">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {{ field.errors }}
+                </div>
+            {% endfor %}
+            <button class="button" type="submit">Search trains</button>
+        </form>
+        <p class="demo-note">Sample schedules and fares. Each booking is for one passenger.</p>
+    </div>
+</section>
+
+{% if results is not None %}
+<section class="container tickets" id="results" aria-labelledby="results-title">
+    <h2 id="results-title">Train times</h2>
+    {% for departure in results %}
+        <article class="journey journey-row">
+            <div>
+                <h3>{{ departure.origin }} to {{ departure.destination }}</h3>
+                {% include "rail/timetable.html" %}
+            </div>
+            <div>
+                <p><strong>£{{ departure.fare }}</strong></p>
+                {% if departure.seats_left %}
+                    <p>Seats available: {{ departure.seats_left }}</p>
+                    <a class="button" href="{% url 'book' departure.pk %}">Book this train<span class="visually-hidden"> at {{ departure.leaves_at|date:"H:i" }}</span></a>
+                {% else %}
+                    <p>Sold out</p>
+                {% endif %}
+            </div>
+        </article>
+    {% empty %}
+        <p class="message">No upcoming trains for that route and date. Try another date or a route to or from Ipswich.</p>
+    {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "rail/base.html" %}
+{% block title %}Booking details{% endblock %}
+{% block content %}
+<section class="container tickets">
+    <h1>{% if booking.cancelled_at %}Booking cancelled{% else %}Booking confirmed{% endif %}</h1>
+    <div class="message">
+        <h2>{{ booking.departure.origin }} to {{ booking.departure.destination }}</h2>
+        {% include "rail/timetable.html" with departure=booking.departure %}
+        <p>Passenger {{ booking.passenger }}</p>
+        <p>Reference <span class="reference">{{ booking.reference }}</span></p>
+        <p>Sample fare £{{ booking.fare }}</p>
+    </div>
+    {% if can_change %}
+        <div class="booking-actions">
+            <a class="button" href="{% url 'amend' booking.reference %}">Change departure</a>
+            <details>
+                <summary>Cancel booking</summary>
+                <form method="post" action="{% url 'cancel' booking.reference %}">
+                    {% csrf_token %}
+                    <p>Cancelling releases your seat and closes this reservation.</p>
+                    <button class="button" type="submit">Confirm cancellation</button>
+                </form>
+            </details>
+        </div>
+    {% endif %}
+    <p class="demo-note"><a href="{% url 'bookings' %}">Back to my bookings</a></p>
+</section>
+{% endblock %}
