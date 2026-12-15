@@ -71,4 +71,4 @@ python manage.py test -v 2
 - `rail/admin.py` configures staff tools for timetable management and booking inspection.
 - `rail/tests.py` contains the automated functional checks.
 
-GitHub repository: [insert the group repository URL before submission].
+GitHub repository: https://github.com/paulo-benedet/ipswich-rail-link
